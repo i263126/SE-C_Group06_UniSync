@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Debate Society | UniSync</title>
+  <meta name="description" content="Save a demo request to join Debate Society.">
+  <link rel="icon" type="image/png" href="../images/unisync.png">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/style_i263131.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/site.js" defer></script>
+  <script src="../js/access.js" defer></script>
+  <script src="../js/debate-data_i263131.js" defer></script>
+  <script src="../js/debate-join_i263131.js" defer></script>
+</head>
+<body data-root="../" data-page="societies" data-society="debate" data-view="join" data-protected="true">
+  <noscript>
+    <p class="noscript-message">Enable JavaScript to sign in to UniSync.</p>
+  </noscript>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../index.html">UniSync</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link nav-link--active" href="../index.html#societies" aria-current="page">Societies</a></li>
+          <li><a class="nav-link" href="login.html">Login</a></li>
+          <li><a class="nav-link nav-link--register" href="register.html">Register</a></li>
+        </ul>
+        <span id="user-greeting" class="user-greeting" hidden></span>
+        <button type="button" id="sign-out-button" class="nav-signout" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <p id="site-error" class="site-error" role="alert" hidden></p>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="title-band" aria-labelledby="society-title">
+      <div class="container">
+        <a class="back-link" href="../index.html#societies">← Back to societies</a>
+        <h1 id="society-title" class="society-title">Join Debate Society</h1>
+        <p class="society-description">Tell us what you would like to try.</p>
+
+        <nav class="section-tabs" aria-label="Debate Society sections">
+          <ul class="tabs-list">
+            <li>
+              <a class="tab-link" href="debate-about.html">About</a>
+            </li>
+            <li>
+              <a class="tab-link" href="debate-events.html">Events</a>
+            </li>
+            <li>
+              <a class="tab-link tab-link--active" href="debate-join.html" aria-current="page">Join</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container page-content">
+      <section id="join-panel" class="panel" aria-label="Join Debate Society">
+        <form id="join-form" class="join-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="join-name">Name</label>
+            <input
+              type="text"
+              id="join-name"
+              name="name"
+              class="form-control"
+              autocomplete="name"
+              maxlength="100"
+              required
+              aria-describedby="join-name-error"
+            >
+            <p id="join-name-error" class="form-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="join-choice">I’d like to</label>
+            <select
+              id="join-choice"
+              name="choice"
+              class="form-control"
+              required
+              aria-describedby="join-choice-error"
+            >
+              <option value="">Choose one</option>
+            </select>
+            <p id="join-choice-error" class="form-error" role="alert" hidden></p>
+          </div>
+
+          <p id="join-error" class="form-error" role="alert" hidden></p>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Save join request</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="../index.html">UniSync</a>
+        <p class="footer-tagline">Find a student society.</p>
+      </div>
+
+      <div class="footer-group">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#societies">Societies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-group">
+        <h2 class="footer-heading">Account</h2>
+        <ul class="footer-links">
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
