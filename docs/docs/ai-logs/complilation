@@ -1,0 +1,93 @@
+now for all the pages , make the theme consistent , extract the theme from index.html
+  , make the header and footer like the index.html for all the pages and work in a way
+  that webiste looks the same and there remain no inconsistencies , the index.html has
+  buttons of view society which should lead to the respective societies and help me
+  generate the website of exact same theme
+○ Thought for 42.4s (Initial review suggests featured society links point uniformly...)
+● Ran (Get-ChildItem -Recurse -File | ForEach-Object { $_.FullName }; git log -n 5...)
+● Explored 27 files (index.html, theme.css, shell.js, +24)
+… 13 more actions (12 edits, 1 tool) …
+● Ran ($htmlFiles = @("index.html") + (Get-ChildItem "pages/*...) (ctrl+o to expand)
+
+  Unified the entire UniSync website under the exact theme, header, and footer from
+  index.html and wired every View Society and navigation link to its respective
+  pages.
+  Shared Theme, Header, Footer & Home Links
+  • css/3126style.css — Extended shared base rules (#F4F7FA Canvas, #172B4D Navy
+  header/footer/headings, #00665C Action teal, #E2F3EF Pale teal, #40536A Slate,
+  #1464C1 Focus blue outlines, #A12622 Error red) with .skip-link, .nav-greeting, .
+  nav-signout-btn, .nav-register-btn, and :focus-visible styles for select, textarea,
+  and summary.
+  • css/theme.css — Extracted and unified shared society styles (2px solid #00665C
+  white cards, #E2F3EF Pale teal highlight/meeting/confirmation boxes, #00665C
+  primary buttons and active section tabs, #1464C1 back links, and #A12622 validation
+  states) across all four societies.
+  • js/shell.js — Shared header script powering #menu-toggle mobile navigation across
+  all society pages and dynamically syncing the Hi, <Name> greeting + Sign Out button
+  from localStorage (unisync_current_user) to match index.html.
+  • index.html, js/3126home.js, pages/3126login.html, & pages/3126register.html —
+  Added #societies anchor to Featured Societies, updated all Societies links to
+  #societies / ../index.html#societies, and wired FEATURED_SOCIETIES View Society
+  buttons to:
+      • Computing Society → pages/computing-about.html
+      • Debate Society → pages/debate-about.html
+      • Photography Society → pages/photography-about.html
+      • Green Campus Society → pages/green-campus.html
+  Unified Society Pages (12 Pages)
+  All 12 society pages now share the exact Navy #172B4D graduation-cap header (Home,
+  Societies, Login -> 3126login.html, Register -> 3126register.html, or Hi, <Name> +
+  Sign Out when logged in), ← Back to societies (../index.html#societies), the 3-
+  column Navy footer (UniSync / Find a student society, EXPLORE, ACCOUNT),
+  ../css/3126style.css, ../css/theme.css, and ../js/shell.js while keeping their
+  existing society JS hooks intact:
+  • Computing: pages/computing-about.html, pages/computing-events.html,
+  pages/computing-join.html
+  • Debate: pages/debate-about.html, pages/debate-events.html, pages/debate-join.html
+  • Photography: pages/photography-about.html, pages/photography-events.html,
+  pages/photography-join.html
+  • Green Campus: pages/green-campus.html, pages/green-campus-events.html,
+  pages/green-campus-join.html
+  Verification
+  • Ran a PowerShell link and structure check across all TotalPages=15 HTML files:
+      • MissingHeaderFooterOrStyle= (every page includes .site-header, .site-footer,
+      and 3126style.css).
+      • BrokenLinks= (zero broken relative href or src targets across all 15 pages).
+      • HomeSocietyLinksOk=True (all four View Society links in js/3126home.js point
+      to their respective society About pages).
+  • Note: Visual inspection and interactive flows in a live browser were not run in
+  this environment.
+
+────────────────────────────────────────────────────────────
+> for the index.html , capitalize home written in the body and add an image over there
+  like a univeristy image on the right side of the screen make it beautiful and nice
+  consistent with the theme like the images in register and login page
+
+○ Thought for 32.5s (Visual references indicate a specific design system utilizing...)
+● Explored 2 files (index.html, 3126home.css)
+● Edited 2 files (index.html, 3126home.css)
+… 2 more actions (1 read, 1 edit) …
+● Ran ($h = Get-Content -Raw "index.html"; $c = Get-Content -Raw "css/3126home.css"...)
+● Explored 1 file (3126home.css) (ctrl+o to expand)
+  Updated index.html and css/3126home.css to capitalize HOME and add a matching two-
+  column hero with a themed university campus illustration on the right.
+  Changes Made
+  • index.html:64-154:
+      • Capitalized the main body heading to <h1 id="home-heading" class="home-
+      title">HOME</h1>, paired with a short tagline and an Explore Societies button
+      (#societies) on the left.
+      • Added an inline university campus SVG illustration (.university-svg) on the
+      right featuring a central clock tower, columns, winged campus hall, trees, and
+      decorative campus badges using the exact UniSync palette (#E2F3EF, #172B4D, 
+      #00665C, #1464C1, #FFFFFF, #40536A, #A12622) to match the style of
+      pages/3126login.html and pages/3126register.html.
+  • css/3126home.css:40-92:
+      • Styled .home-header-section as a two-column white card (2px solid #00665C
+      border, 12px radius) with responsive single-column stacking below 768px
+      (lines 176-193).
+
+  Verification
+
+  • Verified via PowerShell checks and file inspection:
+      • HasCapitalHome=True, HasUniversitySvg=True, and HasResponsiveHero=True in
+      index.html and css/3126home.css.
+      • Note: Visual rendering in a live browser was not executed in this environment.
