@@ -243,6 +243,7 @@ textarea:focus-visible,
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -319,6 +320,7 @@ textarea:focus-visible,
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.2;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
 }

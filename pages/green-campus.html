@@ -43,41 +43,11 @@
         <h1 id="society-heading" class="society-heading">Green Campus Society</h1>
         <p class="society-tagline">Volunteer on campus clean ups and help with the garden</p>
 
-        <div class="tabs-bar" role="tablist" aria-label="Green Campus Society sections">
-          <button
-            type="button"
-            id="tab-about"
-            class="tab-btn is-active"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-about"
-            tabindex="0"
-          >
-            About
-          </button>
-          <button
-            type="button"
-            id="tab-events"
-            class="tab-btn"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-events"
-            tabindex="-1"
-          >
-            Events
-          </button>
-          <button
-            type="button"
-            id="tab-join"
-            class="tab-btn"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-join"
-            tabindex="-1"
-          >
-            Join
-          </button>
-        </div>
+        <nav class="tabs-bar" aria-label="Green Campus Society sections">
+          <a id="tab-about" class="tab-btn is-active" href="green-campus.html" aria-current="page">About</a>
+          <a id="tab-events" class="tab-btn" href="green-campus-events.html">Events</a>
+          <a id="tab-join" class="tab-btn" href="green-campus-join.html">Join</a>
+        </nav>
 
         <section id="panel-about" class="tab-panel" role="tabpanel" aria-labelledby="tab-about">
           <div class="meeting-box">
@@ -85,14 +55,10 @@
             <p class="meeting-details">Sat, 5 Dec at 10:00 to 11:00 am at Campus Garden</p>
           </div>
 
-          <button type="button" id="see-events-btn" class="btn-see-events">
+          <a id="see-events-btn" class="btn-see-events" href="green-campus-events.html">
             See events
-          </button>
+          </a>
         </section>
-
-        <section id="panel-events" class="tab-panel" role="tabpanel" aria-labelledby="tab-events" hidden></section>
-
-        <section id="panel-join" class="tab-panel" role="tabpanel" aria-labelledby="tab-join" hidden></section>
       </article>
     </div>
   </main>
@@ -107,6 +73,6 @@
     </div>
   </footer>
 
-  <script src="../js/green-campus.js"></script>
+  <script src="../js/green-campuss.js"></script>
 </body>
 </html>

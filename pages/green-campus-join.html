@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join — Green Campus Society | UniSync</title>
+  <link rel="stylesheet" href="../css/green-campus-join.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#">UniSync</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#">Home</a></li>
+          <li><a class="nav-link" href="#">Societies</a></li>
+          <li><a class="nav-link" href="#">Login</a></li>
+          <li><a class="nav-link" href="#">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <article class="society-card" aria-labelledby="join-heading">
+        <h1 id="join-heading" class="page-heading">Join</h1>
+        <p class="society-subtitle">Green Campus Society</p>
+
+        <nav class="tabs-bar" aria-label="Green Campus Society sections">
+          <a class="tab-btn" href="green-campus.html">About</a>
+          <a class="tab-btn" href="green-campus-events.html">Events</a>
+          <a class="tab-btn is-active" href="green-campus-join.html" aria-current="page">Join</a>
+        </nav>
+
+        <p id="storage-note" class="storage-alert" role="status" hidden>
+          Browser storage is currently unavailable, so your join request cannot be saved after reload.
+        </p>
+
+        <div id="join-confirmation" class="join-confirmation" role="status" aria-live="polite" hidden>
+          <p class="confirmation-title">Request received</p>
+          <p id="confirmation-text" class="confirmation-text"></p>
+        </div>
+
+        <form id="join-form" class="join-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="join-name">Name</label>
+            <input
+              type="text"
+              id="join-name"
+              name="name"
+              class="form-control"
+              autocomplete="name"
+              aria-describedby="error-join-name"
+              required
+            >
+            <p id="error-join-name" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="join-activity">I'd like to</label>
+            <select
+              id="join-activity"
+              name="activity"
+              class="form-control"
+              aria-describedby="activity-helper error-join-activity"
+              required
+            >
+              <option value="">Choose one</option>
+              <option value="Help in the garden">Help in the garden</option>
+              <option value="Join clean-ups">Join clean-ups</option>
+            </select>
+            <p id="activity-helper" class="helper-caption">Help in the garden or Join clean-ups</p>
+            <p id="error-join-activity" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-join-btn" class="btn-save-request">
+              Save join request
+            </button>
+          </div>
+        </form>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">UniSync</span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="#">Explore</a>
+        <a class="footer-link" href="#">Account</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/green-campus-join.js"></script>
+</body>
+</html>

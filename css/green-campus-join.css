@@ -1,0 +1,476 @@
+/* Standalone Green Campus Society Join Page Stylesheet */
+
+:root {
+  --canvas: #F4F7FA;
+  --white: #FFFFFF;
+  --navy: #172B4D;
+  --slate: #40536A;
+  --focus-blue: #1464C1;
+  --action-teal: #00665C;
+  --pale-teal: #E2F3EF;
+  --error-red: #A12622;
+
+  --border-subtle: rgba(64, 83, 106, 0.16);
+  --border-strong: rgba(64, 83, 106, 0.32);
+  --focus-tint: rgba(20, 100, 193, 0.08);
+  --error-tint: rgba(161, 38, 34, 0.08);
+  --card-shadow: 0 4px 16px rgba(23, 43, 77, 0.06);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --container-max: 880px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--canvas);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+a {
+  color: var(--focus-blue);
+}
+
+/* Clear keyboard focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus-blue);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--focus-blue);
+  color: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Top Header Navbar */
+.site-header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-logo:hover {
+  color: var(--focus-blue);
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background-color: var(--pale-teal);
+  border-color: var(--action-teal);
+  color: var(--action-teal);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--slate);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--pale-teal);
+  color: var(--action-teal);
+}
+
+/* Main Content & Card Container */
+.site-main {
+  flex: 1;
+  padding-block: 36px 48px;
+}
+
+.society-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  padding: 32px;
+}
+
+.page-heading {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.society-subtitle {
+  margin: 0 0 22px;
+  color: var(--slate);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+/* Rounded Navigation Buttons */
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 22px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  color: var(--slate);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.tab-btn:hover {
+  background-color: var(--pale-teal);
+  border-color: var(--action-teal);
+  color: var(--action-teal);
+}
+
+.tab-btn.is-active,
+.tab-btn[aria-current="page"] {
+  background-color: var(--focus-tint);
+  border: 2px solid var(--focus-blue);
+  color: var(--focus-blue);
+  font-weight: 700;
+}
+
+/* Storage / Confirmation / Error Alerts */
+.storage-alert {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--error-red);
+  border-radius: var(--radius-sm);
+  background-color: var(--error-tint);
+  color: var(--error-red);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.join-confirmation {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--action-teal);
+  border-left: 4px solid var(--action-teal);
+  border-radius: var(--radius-md);
+  background-color: var(--pale-teal);
+  color: var(--action-teal);
+}
+
+.join-confirmation[hidden] {
+  display: none;
+}
+
+.confirmation-title {
+  margin: 0 0 4px;
+  color: var(--action-teal);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.confirmation-text {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+/* Join Form */
+.join-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.form-control:focus {
+  border-color: var(--focus-blue);
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--error-red);
+  background-color: var(--error-tint);
+}
+
+.helper-caption {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.875rem;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--error-red);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn-save-request {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 2px solid var(--focus-blue);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--focus-blue);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-save-request:hover {
+  background-color: var(--focus-blue);
+  color: var(--white);
+}
+
+/* Footer Bar */
+.site-footer {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 18px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.footer-brand {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-link {
+  color: var(--focus-blue);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--action-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 14px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+
+  .site-main {
+    padding-block: 22px 32px;
+  }
+
+  .society-card {
+    padding: 22px 18px;
+    border-radius: var(--radius-md);
+  }
+
+  .tabs-bar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    flex: 1 1 0;
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+
+  .btn-save-request {
+    width: 100%;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn,
+  .nav-link,
+  .form-control,
+  .btn-save-request {
+    transition: none;
+  }
+}
