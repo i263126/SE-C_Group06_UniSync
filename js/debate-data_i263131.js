@@ -66,4 +66,14 @@
 
   // Share the data array with the Debate Society scripts via window.
   window.UniSyncDebateData = DEBATE_SOCIETY_DATA;
+
+  // Join choices shown in the Join page select dropdown.
+  const DEBATE_JOIN_CHOICES = [
+    { value: "practise", label: "Practise speaking" },
+    { value: "events", label: "Help with events" },
+    { value: "workshop", label: "Join the public speaking workshop" }
+  ];
+
+  // Share the join choices array with the Join page script via window.
+  window.UniSyncDebateJoinChoices = DEBATE_JOIN_CHOICES;
 })();
