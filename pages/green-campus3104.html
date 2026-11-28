@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Campus Society | UniSync</title>
+  <link rel="stylesheet" href="../css/green-campus.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#">UniSync</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#">Home</a></li>
+          <li><a class="nav-link" href="#">Societies</a></li>
+          <li><a class="nav-link" href="#">Login</a></li>
+          <li><a class="nav-link" href="#">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <article class="society-card" aria-labelledby="society-heading">
+        <a class="back-link" href="#">
+          <span aria-hidden="true">&larr;</span> Back to societies
+        </a>
+
+        <h1 id="society-heading" class="society-heading">Green Campus Society</h1>
+        <p class="society-tagline">Volunteer on campus clean ups and help with the garden</p>
+
+        <div class="tabs-bar" role="tablist" aria-label="Green Campus Society sections">
+          <button
+            type="button"
+            id="tab-about"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-about"
+            tabindex="0"
+          >
+            About
+          </button>
+          <button
+            type="button"
+            id="tab-events"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-events"
+            tabindex="-1"
+          >
+            Events
+          </button>
+          <button
+            type="button"
+            id="tab-join"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-join"
+            tabindex="-1"
+          >
+            Join
+          </button>
+        </div>
+
+        <section id="panel-about" class="tab-panel" role="tabpanel" aria-labelledby="tab-about">
+          <div class="meeting-box">
+            <h2 class="meeting-subheading">Next meeting</h2>
+            <p class="meeting-details">Sat, 5 Dec at 10:00 to 11:00 am at Campus Garden</p>
+          </div>
+
+          <button type="button" id="see-events-btn" class="btn-see-events">
+            See events
+          </button>
+        </section>
+
+        <section id="panel-events" class="tab-panel" role="tabpanel" aria-labelledby="tab-events" hidden></section>
+
+        <section id="panel-join" class="tab-panel" role="tabpanel" aria-labelledby="tab-join" hidden></section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">UniSync</span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="#">Explore</a>
+        <a class="footer-link" href="#">Account</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/green-campus.js"></script>
+</body>
+</html>
