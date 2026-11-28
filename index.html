@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - UniSync</title>
+  <!-- Reuse shared header, footer, colours, fonts, and button styles -->
+  <link rel="stylesheet" href="css/3126style.css">
+  <!-- Home page specific layout and card styles -->
+  <link rel="stylesheet" href="css/3126home.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar (Header) -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <!-- Left: Logo SVG + UniSync Brand Name -->
+      <a href="index.html" class="brand-link">
+        <!-- Simple inline SVG graduation hat logo -->
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#00665C"/>
+          <!-- Graduation cap top (mortarboard) -->
+          <path d="M16 7L5 13L16 19L27 13L16 7Z" fill="#FFFFFF"/>
+          <!-- Cap base -->
+          <path d="M10 16.5V21.5C10 23 12.7 24.5 16 24.5C19.3 24.5 22 23 22 21.5V16.5L16 19.8L10 16.5Z" fill="#FFFFFF"/>
+          <!-- Tassel on the right side -->
+          <path d="M24.5 14.5V20.5" stroke="#E2F3EF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24.5" cy="21.5" r="1.5" fill="#E2F3EF"/>
+        </svg>
+        <span class="brand-name">UniSync</span>
+      </a>
+
+      <!-- Hamburger button shown only on small mobile screens -->
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <!-- Right: Navigation links, student greeting, and Sign Out -->
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="pages/societies.html" class="nav-link">Societies</a></li>
+          <li><span id="user-greeting" class="nav-greeting">Hi, Student</span></li>
+          <li><a href="pages/3126login.html" id="sign-out-link" class="nav-link nav-signout-btn">Sign Out</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="home-main">
+    <div class="container">
+
+      <!-- Big Page Heading -->
+      <section class="home-header-section" aria-labelledby="home-heading">
+        <h1 id="home-heading" class="home-title">Home</h1>
+      </section>
+
+      <!-- Featured Societies Section -->
+      <section class="featured-section" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" class="section-heading">Featured Societies</h2>
+
+        <!-- Cards are created by js/3126home.js from an array -->
+        <div id="societies-grid" class="societies-grid"></div>
+      </section>
+
+      <!-- Small Help Section -->
+      <section class="join-info-section" aria-labelledby="join-heading">
+        <h2 id="join-heading" class="join-question">How do I join?</h2>
+        <p class="join-answer">Open a society and choose Join</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Footer (Shared) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <!-- Left Column: Brand + Tagline -->
+      <div class="footer-brand">
+        <h2 class="footer-logo">UniSync</h2>
+        <p class="footer-tagline">Find a student society</p>
+      </div>
+
+      <!-- Middle Column: EXPLORE -->
+      <div class="footer-column">
+        <h3 class="footer-heading">EXPLORE</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="pages/societies.html" class="footer-link">Societies</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column: ACCOUNT -->
+      <div class="footer-column">
+        <h3 class="footer-heading">ACCOUNT</h3>
+        <ul class="footer-links">
+          <li><a href="pages/3126login.html" class="footer-link">Login</a></li>
+          <li><a href="pages/3126register.html" class="footer-link">Register</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Home page JavaScript -->
+  <script src="js/3126home.js"></script>
+</body>
+</html>
