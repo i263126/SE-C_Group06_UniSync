@@ -1,0 +1,148 @@
+I am building a website called UniSync that helps students find a university society. I have
+  already made the Register page, the Login page and now I want you to make only the Home page which
+  must be the main index.html file in the root folder. Please do not make the Societies page,
+  because my teammates have made that and i will merge them with me later. First, open my other
+  pages and copy their header, footer, colours, fonts, spacing, button style and mobile menu so that
+  the Home page looks like part of the same website, and reuse any code you can, but remember that
+  index.html is in the root folder, so the links and file paths must be changed to work from there
+  (for example pages/home.html, css/home.css and js/home.js). Make three files called index.html,
+  css/home.css and js/home.js. The header should have the UniSync logo and name on the left, and on
+  the right the links Home, Societies, then the text "Hi, Name" (use the user's saved name from
+  localStorage, and if there is no name, write "Hi, Student"), and then a Sign Out link. Under the
+  header, show a big heading that says "Home", then a smaller heading that says "Featured
+  Societies", and under it show four cards in two rows of two on desktop: Computing Society, Debate
+  Society, Photography Society and Green Campus Society. Each card should have the society name and
+  a button that says "View Society". Please create these four cards using JavaScript from a small
+  list (array) of societies instead of writing them by hand in the HTML. When the user clicks any
+  View Society button, it should go to pages/societies.html, even though that page is not made yet.
+  Under the cards, add a small section with the question "How do I join?" and the text "Open a
+  society and choose Join". The footer should have "UniSync" and "Find a student society" on the
+  left, an Explore column with Home and Societies, and an Account column with Login and Register.
+  Make every button and link work: the logo and Home go to the Home page, Societies goes to
+  pages/societies.html, Login and Register go to their pages, and Sign Out should clear the saved
+  login from localStorage and take the user to pages/login.html. If someone opens the Home page
+  without being logged in, send them to the Login page. On mobile, the header links should go into a
+  hamburger menu, the cards should be in one column, and the buttons should be easy to tap. Use only
+  these colours: Navy #172B4D, Action teal #00665C, Pale teal #E2F3EF, Canvas #F4F7FA, White
+  #FFFFFF, Slate #40536A, Error red #A12622 and Focus blue #1464C1. Use only HTML, CSS and plain
+  JavaScript, Bootstrap is okay but no other framework and no jQuery. Use proper HTML tags like
+  header, nav, main, section and footer, make sure everything works with the keyboard and shows a
+  clear Focus blue outline, use relative links only, and do not use lorem ipsum. Please write simple
+  code with short comments, because I have to explain it in my viva. When you finish, tell me in
+  simple words what each file does.
+
+○ Thought for 48.9s (Checking stored user structures reveals `currentUser.name` safely falls bac...)
+● Ran 2 commands (+1 · Get-ChildItem -Recurse -File | ForEach-Object { $_.FullName })
+● Explored 12 files (index.html, 3126login.html, theme.css, +9)
+● Edited 3 files (index.html, home.css, home.js)
+● Ran (git status -s ; node --check js/home.js) failed (ctrl+o to expand)
+  Checking git status and js/home.js syntax now.
+
+▸ Thought for 6s
+  I created the Home page in the root folder using your existing design from pages/3126login.html,
+  pages/3126register.html, and css/3126style.css, without creating pages/societies.html.
+  │ Note
+  │ All Login and Sign Out links point to pages/3126login.html and Register links point to
+  │ pages/3126register.html, matching the actual files in your pages/ folder.
+  What each file does
+  1. **index.html** — The structure of the Home page:
+      • Uses semantic HTML tags (<header>, <nav>, <main>, <section>, and <footer>) and relative
+      links that work from the root folder.
+      • Reuses your header (UniSync logo and name on the left; Home, Societies, Hi, Student
+      greeting, Sign Out link, and mobile hamburger button on the right) and your 3-column footer
+      (UniSync tagline, EXPLORE, and ACCOUNT).
+      • Shows the Home heading, the Featured Societies section with an empty #societies-grid
+      container for JavaScript to fill, and the How do I join? section underneath.
+  2. **css/home.css** — The look and layout of the Home page:
+      • Works together with css/3126style.css, keeping the same fonts, spacing, button styles,
+      #1464C1 keyboard focus outline, and restricted colour palette.
+      • Arranges the 4 society cards in a 2×2 grid on desktop (.societies-grid) and stacks them
+      into 1 column on mobile screens (@media (max-width: 768px)), with tap-friendly button and
+      menu sizes (min-height: 44px to 48px).
+  3. **js/home.js** — The behaviour of the Home page:
+      • Login check: Reads unisync_current_user from localStorage (the same key saved by
+      js/3126login.js). If nobody is logged in, it sends the user to pages/3126login.html.
+      • Greeting: Updates #user-greeting to Hi, <Name> using the saved user name, or Hi, Student
+      if no name is saved.
+      • Mobile menu: Opens and closes the navigation drawer when the hamburger button is clicked.
+      • Featured cards: Loops over the FEATURED_SOCIETIES array (Computing Society, Debate Society,
+      Photography Society, Green Campus Society) and builds each <article class="society-card">
+      with a View Society button linking to pages/societies.html.
+      • Sign Out: Removes unisync_current_user from localStorage when Sign Out is clicked and
+      redirects to pages/3126login.html.
+
+
+  Verification Note
+
+  • git status -s confirmed index.html, css/home.css, and js/home.js are in place.
+  • node --check js/home.js could not run because node is not installed on this machine, and the
+  page was not opened in a browser during this session.
+
+────────────────────────────────────────────────────────────
+> I made the Home page (index.html) with you before, but it is not working properly. When I open it,
+  I only see the headings "Home", "Featured Societies" and "How do I join?", and the four society
+  cards are completely missing. Please find out why the cards are not showing and fix it. Check
+  these things one by one: whether js/home.js is linked in index.html with the correct path, whether
+  the id of the empty container in the HTML is exactly the same as the id used in the JavaScript,
+  whether the societies list (array) is correct, and whether there is any error in the browser
+  console. Then make sure the four cards appear: Computing Society, Debate Society, Photography
+  Society and Green Campus Society. Each card should have the society name and a "View Society"
+  button that goes to pages/societies.html. The cards should be in two rows of two on desktop and in
+  one column on mobile. Each card should look like the cards on my Register page, with a white or
+  pale teal background, a teal border, rounded corners, some space inside, and the society name in
+  navy. Please also fix the spacing, because right now the page looks squeezed. Add space between
+  the header and the "Home" heading, add more space between the headings, the cards and the "How do
+  I join?" section, and make the "How do I join?" text look like a small box or section with some
+  padding so it does not touch the footer. There is also an empty strip under the footer, so please
+  remove it and make the footer sit at the bottom of the page with no gap. Keep the header, footer,
+  colours and everything else the same, and do not change any other page. Please keep the code
+  simple with short comments, and when you finish, tell me in simple words what was wrong and what
+  you changed.
+
+○ Thought for 11.6s (Asset file names were recently renamed with a numeric prefix for consistenc...)
+● Explored 4 files (index.html, home.css, home.js, +1)
+● Ran (Get-ChildItem -Recurse -File | ForEach-Object { $_.FullName })
+… 6 more actions (2 reads, 3 edits, 1 command) …
+● Explored 1 file (index.html)
+● Edited 1 file (index.html) (ctrl+o to expand)
+
+▸ Thought for 5s
+  What was wrong
+  1. Wrong CSS and JS file paths in index.html:
+      • Your CSS and JS files in the css/ and js/ folders are named css/3126home.css and
+      js/3126home.js, but index.html was still linking to css/home.css and js/home.js.
+      • Because those two paths did not exist, the browser failed to load both files (404 Not
+      Found in the console):
+          • No JavaScript ran, so the four society cards were never added to #societies-grid and
+          only the static HTML headings appeared.
+          • No Home CSS loaded, so .home-main had no flex: 1 or padding—making the page look
+          squeezed and leaving an empty strip under the footer.
+  2. Container ID & array check:
+      • The container ID in index.html (id="societies-grid") matches document.
+      getElementById("societies-grid") in js/3126home.js.
+      • The FEATURED_SOCIETIES array in js/3126home.js already has all four societies (Computing
+      Society, Debate Society, Photography Society, Green Campus Society), each linking to
+      pages/societies.html.
+      • Note: Now that js/3126home.js is linked properly, opening index.html without logging in
+      first will redirect to pages/3126login.html as intended—log in there first to view the Home
+      page.
+  ──────
+  What I changed
+  • index.html:
+      • Updated the stylesheet link to css/3126home.css and the script tag to js/3126home.js (and
+      updated the comment above #societies-grid).
+  • css/3126home.css:
+      • Added more breathing room around the page (padding: 52px 0 60px on .home-main) and between
+      sections (margin-bottom: 32px below Home, 24px below Featured Societies, 44px below the
+      cards, and 28px grid gap).
+      • Kept the cards in a 2×2 grid on desktop and 1 column on mobile, styled with #FFFFFF
+      background, 2px solid #00665C teal border, 12px rounded corners, 28px 26px inner padding,
+      and #172B4D navy titles.
+      • Styled .join-info-section as a padded #E2F3EF box (padding: 26px 28px) with space above
+      the footer.
+      • Set flex: 1 0 auto on .home-main and margin-top: auto on .site-footer so the footer stays
+      flush at the bottom with no empty strip underneath.
+
+
+  (Verified file paths, IDs, and CSS/HTML edits by inspecting the files and git status -s; not
+  opened in a live browser from this environment.)

@@ -1,0 +1,170 @@
+/* =====================================================
+   UniSync Home Page Styles
+   Reuses shared styles from css/3126style.css.
+   Allowed colour palette only:
+   - Navy:        #172B4D
+   - Action teal: #00665C
+   - Pale teal:   #E2F3EF
+   - Canvas:      #F4F7FA
+   - White:       #FFFFFF
+   - Slate:       #40536A
+   - Error red:   #A12622
+   - Focus blue:  #1464C1
+   ===================================================== */
+
+/* Greeting text inside the top navigation bar */
+.nav-greeting {
+  color: #E2F3EF;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 8px 14px;
+  display: inline-block;
+}
+
+/* Sign Out link styled subtly to stand apart from normal links */
+.nav-signout-btn {
+  border: 2px solid #FFFFFF;
+}
+
+.nav-signout-btn:hover {
+  background-color: #A12622;
+  border-color: #A12622;
+}
+
+/* Main section fills remaining space so the footer sits at the bottom */
+.home-main {
+  flex: 1 0 auto;
+  padding: 52px 0 60px;
+}
+
+/* Big page heading */
+.home-header-section {
+  margin-bottom: 32px;
+}
+
+.home-title {
+  color: #172B4D;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* Featured Societies heading */
+.featured-section {
+  margin-bottom: 44px;
+}
+
+.section-heading {
+  color: #172B4D;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* Two rows of two cards on desktop */
+.societies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+/* Individual society card matching the Register page card style */
+.society-card {
+  background-color: #FFFFFF;
+  border: 2px solid #00665C;
+  border-radius: 12px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.society-name {
+  color: #172B4D;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* View Society link styled like the shared primary button */
+.society-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 46px;
+}
+
+/* Small "How do I join?" box under the cards with inner padding */
+.join-info-section {
+  background-color: #E2F3EF;
+  border: 2px solid #00665C;
+  border-radius: 12px;
+  padding: 26px 28px;
+}
+
+.join-question {
+  color: #172B4D;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.join-answer {
+  color: #40536A;
+  font-size: 1rem;
+}
+
+/* Keep the footer pushed cleanly to the bottom with no gap underneath */
+.site-footer {
+  margin-top: auto;
+}
+
+/* =====================================================
+   Responsive Styles for Tablet & Mobile Phones
+   ===================================================== */
+@media (max-width: 768px) {
+  .home-main {
+    padding: 36px 0 44px;
+  }
+
+  .home-header-section {
+    margin-bottom: 24px;
+  }
+
+  .featured-section {
+    margin-bottom: 32px;
+  }
+
+  .home-title {
+    font-size: 1.85rem;
+  }
+
+  /* Stack the 4 society cards into one column on mobile */
+  .societies-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .society-card,
+  .join-info-section {
+    padding: 22px 20px;
+  }
+
+  /* Keep mobile menu items and buttons easy to tap */
+  .nav-link,
+  .nav-greeting {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .society-btn {
+    min-height: 48px;
+  }
+}
