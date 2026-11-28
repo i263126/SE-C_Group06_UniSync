@@ -4,30 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join — Green Campus Society | UniSync</title>
-  <link rel="stylesheet" href="../css/green-campus-join.css">
+  <link rel="stylesheet" href="../css/3126style.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/green-campus-join.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-logo" href="#">UniSync</a>
+      <a href="../index.html" class="brand-link">
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#00665C"/>
+          <path d="M16 7L5 13L16 19L27 13L16 7Z" fill="#FFFFFF"/>
+          <path d="M10 16.5V21.5C10 23 12.7 24.5 16 24.5C19.3 24.5 22 23 22 21.5V16.5L16 19.8L10 16.5Z" fill="#FFFFFF"/>
+          <path d="M24.5 14.5V20.5" stroke="#E2F3EF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24.5" cy="21.5" r="1.5" fill="#E2F3EF"/>
+        </svg>
+        <span class="brand-name">UniSync</span>
+      </a>
 
       <button
         type="button"
-        class="nav-toggle"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
         aria-expanded="false"
-        aria-controls="primary-nav"
-      >
-        Menu
+        aria-controls="main-nav">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
       </button>
 
-      <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#">Home</a></li>
-          <li><a class="nav-link" href="#">Societies</a></li>
-          <li><a class="nav-link" href="#">Login</a></li>
-          <li><a class="nav-link" href="#">Register</a></li>
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#societies" class="nav-link active" aria-current="page">Societies</a></li>
+          <li><a href="3126login.html" class="nav-link">Login</a></li>
+          <li><a href="3126register.html" class="nav-link nav-register-btn">Register</a></li>
         </ul>
       </nav>
     </div>
@@ -36,6 +51,10 @@
   <main id="main-content" class="site-main">
     <div class="container">
       <article class="society-card" aria-labelledby="join-heading">
+        <a class="back-link" href="../index.html#societies">
+          <span aria-hidden="true">&larr;</span> Back to societies
+        </a>
+
         <h1 id="join-heading" class="page-heading">Join</h1>
         <p class="society-subtitle">Green Campus Society</p>
 
@@ -97,15 +116,28 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span class="footer-brand">UniSync</span>
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a class="footer-link" href="#">Explore</a>
-        <a class="footer-link" href="#">Account</a>
-      </nav>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h2 class="footer-logo">UniSync</h2>
+        <p class="footer-tagline">Find a student society</p>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">EXPLORE</h3>
+        <ul class="footer-links">
+          <li><a href="../index.html" class="footer-link">Home</a></li>
+          <li><a href="../index.html#societies" class="footer-link">Societies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">ACCOUNT</h3>
+        <ul class="footer-links">
+          <li><a href="3126login.html" class="footer-link">Login</a></li>
+          <li><a href="3126register.html" class="footer-link">Register</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
-
-  <script src="../js/green-campus-join.js"></script>
 </body>
 </html>

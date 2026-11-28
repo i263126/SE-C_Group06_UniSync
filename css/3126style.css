@@ -39,9 +39,31 @@ body {
 /* Visible focus outline for keyboard accessibility */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid #1464C1;
   outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: #1464C1;
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
 }
 
 /* =====================================================
@@ -102,6 +124,32 @@ input:focus-visible {
 .nav-link.active {
   background-color: #00665C;
   color: #FFFFFF;
+}
+
+.nav-register-btn {
+  background-color: #00665C;
+  color: #FFFFFF;
+}
+
+.nav-register-btn:hover {
+  background-color: #40536A;
+}
+
+.nav-greeting {
+  color: #E2F3EF;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 8px 14px;
+  display: inline-block;
+}
+
+.nav-signout-btn {
+  border: 2px solid #FFFFFF;
+}
+
+.nav-signout-btn:hover {
+  background-color: #A12622;
+  border-color: #A12622;
 }
 
 /* Hamburger button (hidden on desktop, shown on mobile) */

@@ -48,7 +48,7 @@
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
-          <li><a href="pages/societies.html" class="nav-link">Societies</a></li>
+          <li><a href="#societies" class="nav-link">Societies</a></li>
           <li><span id="user-greeting" class="nav-greeting">Hi, Student</span></li>
           <li><a href="pages/3126login.html" id="sign-out-link" class="nav-link nav-signout-btn">Sign Out</a></li>
         </ul>
@@ -61,13 +61,104 @@
   <main class="home-main">
     <div class="container">
 
-      <!-- Big Page Heading -->
+      <!-- Hero Header Section: HOME on the left, University Illustration on the right -->
       <section class="home-header-section" aria-labelledby="home-heading">
-        <h1 id="home-heading" class="home-title">Home</h1>
+        <div class="home-hero-text">
+          <h1 id="home-heading" class="home-title">HOME</h1>
+          <p class="home-subtitle">
+            Discover student societies, upcoming campus events, and communities tailored to your interests.
+          </p>
+          <a href="#societies" class="btn-primary home-cta">Explore Societies</a>
+        </div>
+
+        <div class="home-hero-visual">
+          <svg
+            class="university-svg"
+            viewBox="0 0 420 320"
+            role="img"
+            aria-label="Illustration of a university campus building with a clock tower, columns, and campus trees"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Soft Pale teal background circle and Navy ground line -->
+            <circle cx="210" cy="162" r="142" fill="#E2F3EF"/>
+            <rect x="40" y="274" width="340" height="8" rx="4" fill="#172B4D"/>
+
+            <!-- Decorative floating campus badges matching Login and Register illustrations -->
+            <rect x="64" y="68" width="36" height="36" rx="8" fill="#FFFFFF" stroke="#00665C" stroke-width="2"/>
+            <path d="M74 86H90M82 78V94" stroke="#00665C" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="346" cy="82" r="16" fill="#FFFFFF" stroke="#1464C1" stroke-width="2"/>
+            <path d="M340 82L344 86L353 77" stroke="#1464C1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Left and Right Campus Trees -->
+            <g>
+              <rect x="68" y="232" width="10" height="42" rx="4" fill="#172B4D"/>
+              <circle cx="73" cy="214" r="24" fill="#00665C" stroke="#172B4D" stroke-width="2.5"/>
+              <circle cx="63" cy="222" r="14" fill="#E2F3EF" opacity="0.35"/>
+
+              <rect x="342" y="232" width="10" height="42" rx="4" fill="#172B4D"/>
+              <circle cx="347" cy="214" r="24" fill="#00665C" stroke="#172B4D" stroke-width="2.5"/>
+              <circle cx="337" cy="222" r="14" fill="#E2F3EF" opacity="0.35"/>
+            </g>
+
+            <!-- Left Wing of University Building -->
+            <g>
+              <rect x="86" y="176" width="76" height="98" rx="4" fill="#FFFFFF" stroke="#172B4D" stroke-width="2.5"/>
+              <rect x="82" y="168" width="84" height="10" rx="3" fill="#00665C" stroke="#172B4D" stroke-width="2"/>
+              <rect x="100" y="192" width="18" height="24" rx="3" fill="#1464C1" stroke="#172B4D" stroke-width="2"/>
+              <rect x="128" y="192" width="18" height="24" rx="3" fill="#1464C1" stroke="#172B4D" stroke-width="2"/>
+              <rect x="100" y="230" width="18" height="24" rx="3" fill="#E2F3EF" stroke="#172B4D" stroke-width="2"/>
+              <rect x="128" y="230" width="18" height="24" rx="3" fill="#E2F3EF" stroke="#172B4D" stroke-width="2"/>
+            </g>
+
+            <!-- Right Wing of University Building -->
+            <g>
+              <rect x="258" y="176" width="76" height="98" rx="4" fill="#FFFFFF" stroke="#172B4D" stroke-width="2.5"/>
+              <rect x="254" y="168" width="84" height="10" rx="3" fill="#00665C" stroke="#172B4D" stroke-width="2"/>
+              <rect x="274" y="192" width="18" height="24" rx="3" fill="#1464C1" stroke="#172B4D" stroke-width="2"/>
+              <rect x="302" y="192" width="18" height="24" rx="3" fill="#1464C1" stroke="#172B4D" stroke-width="2"/>
+              <rect x="274" y="230" width="18" height="24" rx="3" fill="#E2F3EF" stroke="#172B4D" stroke-width="2"/>
+              <rect x="302" y="230" width="18" height="24" rx="3" fill="#E2F3EF" stroke="#172B4D" stroke-width="2"/>
+            </g>
+
+            <!-- Central Clock Tower & Cupola -->
+            <g>
+              <!-- Flagpole and Error-red pennant -->
+              <line x1="210" y1="30" x2="210" y2="58" stroke="#172B4D" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="210,32 234,40 210,48" fill="#A12622" stroke="#172B4D" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- Spire roof -->
+              <polygon points="210,56 236,84 184,84" fill="#00665C" stroke="#172B4D" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Tower body -->
+              <rect x="184" y="84" width="52" height="58" rx="3" fill="#FFFFFF" stroke="#172B4D" stroke-width="2.5"/>
+              <!-- Clock face -->
+              <circle cx="210" cy="110" r="14" fill="#E2F3EF" stroke="#1464C1" stroke-width="2.5"/>
+              <path d="M210 102V110L216 113" stroke="#172B4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Central Main Hall with Pediment & Columns -->
+            <g>
+              <rect x="152" y="160" width="116" height="114" rx="3" fill="#FFFFFF" stroke="#172B4D" stroke-width="2.5"/>
+              <!-- Triangular Pediment Roof -->
+              <polygon points="210,126 276,160 144,160" fill="#172B4D" stroke="#172B4D" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="210,135 254,155 166,155" fill="#E2F3EF"/>
+
+              <!-- Four Classical Pillars -->
+              <rect x="160" y="166" width="12" height="94" rx="2" fill="#F4F7FA" stroke="#40536A" stroke-width="2"/>
+              <rect x="180" y="166" width="12" height="94" rx="2" fill="#F4F7FA" stroke="#40536A" stroke-width="2"/>
+              <rect x="228" y="166" width="12" height="94" rx="2" fill="#F4F7FA" stroke="#40536A" stroke-width="2"/>
+              <rect x="248" y="166" width="12" height="94" rx="2" fill="#F4F7FA" stroke="#40536A" stroke-width="2"/>
+
+              <!-- Arched Entrance Door & Steps -->
+              <path d="M196 260V220C196 212.3 202.3 206 210 206C217.7 206 224 212.3 224 220V260H196Z" fill="#00665C" stroke="#172B4D" stroke-width="2.5"/>
+              <line x1="210" y1="206" x2="210" y2="260" stroke="#FFFFFF" stroke-width="1.5"/>
+              <rect x="148" y="260" width="124" height="7" rx="2" fill="#E2F3EF" stroke="#172B4D" stroke-width="2"/>
+              <rect x="142" y="267" width="136" height="7" rx="2" fill="#FFFFFF" stroke="#172B4D" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
       </section>
 
       <!-- Featured Societies Section -->
-      <section class="featured-section" aria-labelledby="featured-heading">
+      <section id="societies" class="featured-section" aria-labelledby="featured-heading">
         <h2 id="featured-heading" class="section-heading">Featured Societies</h2>
 
         <!-- Cards are created by js/3126home.js from an array -->
@@ -98,7 +189,7 @@
         <h3 class="footer-heading">EXPLORE</h3>
         <ul class="footer-links">
           <li><a href="index.html" class="footer-link">Home</a></li>
-          <li><a href="pages/societies.html" class="footer-link">Societies</a></li>
+          <li><a href="#societies" class="footer-link">Societies</a></li>
         </ul>
       </div>
 

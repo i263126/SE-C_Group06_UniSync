@@ -15,10 +15,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Array of featured societies to display as cards
   var FEATURED_SOCIETIES = [
-    { name: "Computing Society", link: "pages/societies.html" },
-    { name: "Debate Society", link: "pages/societies.html" },
-    { name: "Photography Society", link: "pages/societies.html" },
-    { name: "Green Campus Society", link: "pages/societies.html" }
+    { name: "Computing Society", link: "pages/computing-about.html" },
+    { name: "Debate Society", link: "pages/debate-about.html" },
+    { name: "Photography Society", link: "pages/photography-about.html" },
+    { name: "Green Campus Society", link: "pages/green-campus.html" }
   ];
 
   // Read the logged-in user safely from localStorage

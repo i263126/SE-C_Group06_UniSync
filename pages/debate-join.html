@@ -5,56 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join Debate Society | UniSync</title>
   <meta name="description" content="Save a demo request to join Debate Society.">
-  <link rel="icon" type="image/png" href="../images/unisync.png">
+  <link rel="stylesheet" href="../css/3126style.css">
   <link rel="stylesheet" href="../css/theme.css">
-  <link rel="stylesheet" href="../css/style_i263131.css">
-  <script src="../js/data.js" defer></script>
-  <script src="../js/store.js" defer></script>
   <script src="../js/shell.js" defer></script>
-  <script src="../js/site.js" defer></script>
-  <script src="../js/access.js" defer></script>
   <script src="../js/debate-data_i263131.js" defer></script>
   <script src="../js/debate-join_i263131.js" defer></script>
 </head>
 <body data-root="../" data-page="societies" data-society="debate" data-view="join" data-protected="true">
-  <noscript>
-    <p class="noscript-message">Enable JavaScript to sign in to UniSync.</p>
-  </noscript>
-
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="../index.html">UniSync</a>
+      <a href="../index.html" class="brand-link">
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#00665C"/>
+          <path d="M16 7L5 13L16 19L27 13L16 7Z" fill="#FFFFFF"/>
+          <path d="M10 16.5V21.5C10 23 12.7 24.5 16 24.5C19.3 24.5 22 23 22 21.5V16.5L16 19.8L10 16.5Z" fill="#FFFFFF"/>
+          <path d="M24.5 14.5V20.5" stroke="#E2F3EF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24.5" cy="21.5" r="1.5" fill="#E2F3EF"/>
+        </svg>
+        <span class="brand-name">UniSync</span>
+      </a>
 
       <button
         type="button"
-        class="nav-toggle"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
         aria-expanded="false"
-        aria-controls="primary-navigation"
-      >
-        Menu
+        aria-controls="main-nav">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
       </button>
 
-      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link nav-link--active" href="../index.html#societies" aria-current="page">Societies</a></li>
-          <li><a class="nav-link" href="login.html">Login</a></li>
-          <li><a class="nav-link nav-link--register" href="register.html">Register</a></li>
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#societies" class="nav-link active" aria-current="page">Societies</a></li>
+          <li><a href="3126login.html" class="nav-link">Login</a></li>
+          <li><a href="3126register.html" class="nav-link nav-register-btn">Register</a></li>
         </ul>
-        <span id="user-greeting" class="user-greeting" hidden></span>
-        <button type="button" id="sign-out-button" class="nav-signout" hidden>Sign out</button>
       </nav>
     </div>
   </header>
 
-  <p id="site-error" class="site-error" role="alert" hidden></p>
-
   <main id="main-content" class="site-main" tabindex="-1">
     <section class="title-band" aria-labelledby="society-title">
       <div class="container">
-        <a class="back-link" href="../index.html#societies">← Back to societies</a>
+        <a class="back-link" href="../index.html#societies">&larr; Back to societies</a>
         <h1 id="society-title" class="society-title">Join Debate Society</h1>
         <p class="society-description">Tell us what you would like to try.</p>
 
@@ -117,25 +116,25 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="wordmark" href="../index.html">UniSync</a>
-        <p class="footer-tagline">Find a student society.</p>
+        <h2 class="footer-logo">UniSync</h2>
+        <p class="footer-tagline">Find a student society</p>
       </div>
 
-      <div class="footer-group">
-        <h2 class="footer-heading">Explore</h2>
+      <div class="footer-column">
+        <h3 class="footer-heading">EXPLORE</h3>
         <ul class="footer-links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#societies">Societies</a></li>
+          <li><a href="../index.html" class="footer-link">Home</a></li>
+          <li><a href="../index.html#societies" class="footer-link">Societies</a></li>
         </ul>
       </div>
 
-      <div class="footer-group">
-        <h2 class="footer-heading">Account</h2>
+      <div class="footer-column">
+        <h3 class="footer-heading">ACCOUNT</h3>
         <ul class="footer-links">
-          <li><a href="login.html">Login</a></li>
-          <li><a href="register.html">Register</a></li>
+          <li><a href="3126login.html" class="footer-link">Login</a></li>
+          <li><a href="3126register.html" class="footer-link">Register</a></li>
         </ul>
       </div>
     </div>

@@ -4,122 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Events — Photography Society | UniSync</title>
+  <link rel="stylesheet" href="../css/3126style.css">
   <link rel="stylesheet" href="../css/theme.css">
-  <link rel="stylesheet" href="../css/photography.css">
-  <style>
-    .events-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .events-list .content-card {
-      margin-bottom: 0;
-    }
-
-    .event-title {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--photo-navy);
-    }
-
-    .event-meta {
-      margin: 0 0 4px;
-      color: var(--photo-text);
-    }
-
-    .event-duration {
-      margin: 6px 0 8px;
-      font-weight: 700;
-      color: var(--photo-blue);
-    }
-
-    .event-note {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--photo-muted);
-    }
-
-    .events-empty {
-      margin: 0;
-      color: var(--photo-muted);
-      font-weight: 600;
-    }
-
-    .join-action-area {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .join-already-note {
-      margin: 0;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--photo-navy);
-    }
-
-    .join-already-note[hidden] {
-      display: none;
-    }
-
-    .btn-primary-outline {
-      display: inline-block;
-      padding: 7px 14px;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--photo-blue-dark);
-      background-color: var(--photo-blue-light);
-      border: 1px solid var(--photo-blue);
-      border-radius: var(--photo-radius);
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn-primary-outline:hover {
-      background-color: #dbeafe;
-    }
-  </style>
+  <script src="../js/shell.js" defer></script>
   <script src="../js/photography.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-logo" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">U</span>
-        <span>UniSync</span>
+      <a href="../index.html" class="brand-link">
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#00665C"/>
+          <path d="M16 7L5 13L16 19L27 13L16 7Z" fill="#FFFFFF"/>
+          <path d="M10 16.5V21.5C10 23 12.7 24.5 16 24.5C19.3 24.5 22 23 22 21.5V16.5L16 19.8L10 16.5Z" fill="#FFFFFF"/>
+          <path d="M24.5 14.5V20.5" stroke="#E2F3EF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24.5" cy="21.5" r="1.5" fill="#E2F3EF"/>
+        </svg>
+        <span class="brand-name">UniSync</span>
       </a>
 
       <button
         type="button"
-        id="nav-toggle"
-        class="nav-toggle"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
         aria-expanded="false"
-        aria-controls="primary-nav"
-      >
-        <span class="hamburger-icon" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-        <span>Menu</span>
+        aria-controls="main-nav">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
       </button>
 
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#societies">Societies</a></li>
-          <li><a href="login.html">Login</a></li>
-          <li><a href="register.html">Register</a></li>
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#societies" class="nav-link active" aria-current="page">Societies</a></li>
+          <li><a href="3126login.html" class="nav-link">Login</a></li>
+          <li><a href="3126register.html" class="nav-link nav-register-btn">Register</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container page-main">
+  <main id="main-content" class="container page-main">
+    <a class="back-link" href="../index.html#societies">&larr; Back to societies</a>
+
     <div class="society-header">
       <h1>Events</h1>
       <p class="society-tagline">Photography Society</p>
@@ -137,19 +68,32 @@
 
     <div class="join-action-area">
       <p id="events-join-note" class="join-already-note" role="status" hidden></p>
-      <a id="events-join-btn" class="btn-primary-outline" href="photography-join.html">Join this society</a>
+      <a id="events-join-btn" class="btn-primary-outline action-link" href="photography-join.html">Join this society</a>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav aria-label="Footer navigation">
-        <a href="../index.html">UniSync</a>
-        <span class="footer-sep" aria-hidden="true">&bull;</span>
-        <a href="../index.html#societies">Explore</a>
-        <span class="footer-sep" aria-hidden="true">&bull;</span>
-        <a href="login.html">Account</a>
-      </nav>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h2 class="footer-logo">UniSync</h2>
+        <p class="footer-tagline">Find a student society</p>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">EXPLORE</h3>
+        <ul class="footer-links">
+          <li><a href="../index.html" class="footer-link">Home</a></li>
+          <li><a href="../index.html#societies" class="footer-link">Societies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">ACCOUNT</h3>
+        <ul class="footer-links">
+          <li><a href="3126login.html" class="footer-link">Login</a></li>
+          <li><a href="3126register.html" class="footer-link">Register</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 </body>

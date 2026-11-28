@@ -37,15 +37,61 @@
   padding: 52px 0 60px;
 }
 
-/* Big page heading */
+/* Hero section: HOME heading on the left, university campus illustration on the right */
 .home-header-section {
-  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 44px;
+  background-color: #FFFFFF;
+  border: 2px solid #00665C;
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.home-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .home-title {
   color: #172B4D;
-  font-size: 2.2rem;
+  font-size: 2.5rem;
   font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.home-subtitle {
+  color: #40536A;
+  font-size: 1.05rem;
+  max-width: 44ch;
+}
+
+.home-cta {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 12px 24px;
+  margin-top: 4px;
+}
+
+.home-hero-visual {
+  text-align: center;
+}
+
+.university-svg {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 /* Featured Societies heading */
@@ -128,7 +174,10 @@
   }
 
   .home-header-section {
-    margin-bottom: 24px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 22px 20px;
+    margin-bottom: 32px;
   }
 
   .featured-section {
@@ -136,7 +185,11 @@
   }
 
   .home-title {
-    font-size: 1.85rem;
+    font-size: 2rem;
+  }
+
+  .home-cta {
+    width: 100%;
   }
 
   /* Stack the 4 society cards into one column on mobile */
