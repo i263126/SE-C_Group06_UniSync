@@ -9,6 +9,12 @@
     note: "Bring a laptop if you have one."
   });
 
+  const JOIN_STORAGE_KEY = "unisync.computing.joinRequest";
+  const VALID_JOIN_ACTIVITIES = new Set([
+    "Learn to code",
+    "Try a small project"
+  ]);
+
   window.UniSyncComputing = Object.freeze({
     event: COMPUTING_EVENT
   });
@@ -103,10 +109,174 @@
     });
   };
 
+  const setFieldError = (control, errorElement, message) => {
+    errorElement.textContent = message;
+
+    if (message) {
+      control.setAttribute("aria-invalid", "true");
+
+      if (errorElement.id) {
+        const describedBy = (control.getAttribute("aria-describedby") || "")
+          .split(/\s+/)
+          .filter(Boolean);
+        if (!describedBy.includes(errorElement.id)) {
+          describedBy.push(errorElement.id);
+          control.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+    } else {
+      control.removeAttribute("aria-invalid");
+    }
+  };
+
+  const buildConfirmationPanel = (activity) => {
+    const panel = document.createElement("section");
+    panel.className = "panel";
+    panel.setAttribute("aria-labelledby", "join-confirmation-heading");
+
+    const header = document.createElement("div");
+    header.className = "panel-header";
+
+    const heading = document.createElement("h2");
+    heading.id = "join-confirmation-heading";
+    heading.className = "panel-title";
+    heading.tabIndex = -1;
+    heading.textContent = "Join request saved";
+    header.appendChild(heading);
+
+    const body = document.createElement("div");
+    body.className = "panel-body";
+
+    const summary = document.createElement("p");
+    summary.className = "lead-copy";
+    summary.textContent = `Computing Society \u00b7 ${activity}`;
+
+    const actions = document.createElement("div");
+    actions.className = "panel-actions";
+
+    const backLink = document.createElement("a");
+    backLink.className = "btn btn-primary";
+    backLink.href = "computing-about.html";
+    backLink.textContent = "Back to society";
+    actions.appendChild(backLink);
+
+    body.appendChild(summary);
+    body.appendChild(actions);
+    panel.appendChild(header);
+    panel.appendChild(body);
+
+    return { panel, heading };
+  };
+
+  const initJoinForm = () => {
+    const form = document.getElementById("computing-join-form");
+    if (!form) {
+      return;
+    }
+
+    const nameInput = document.getElementById("join-name");
+    const activitySelect = document.getElementById("join-interest");
+    const nameError = document.getElementById("join-name-error");
+    const activityError = document.getElementById("join-interest-error");
+
+    if (!nameInput || !activitySelect || !nameError || !activityError) {
+      return;
+    }
+
+    form.noValidate = true;
+
+    const getStorageBanner = () => document.getElementById("join-form-status");
+
+    const clearStorageError = () => {
+      const banner = getStorageBanner();
+      if (banner) {
+        banner.remove();
+      }
+    };
+
+    const showStorageError = (message) => {
+      let banner = getStorageBanner();
+      if (!banner) {
+        banner = document.createElement("p");
+        banner.id = "join-form-status";
+        banner.className = "status-banner status-banner--error";
+        banner.setAttribute("role", "alert");
+        const actions = form.querySelector(".panel-actions");
+        if (actions) {
+          form.insertBefore(banner, actions);
+        } else {
+          form.appendChild(banner);
+        }
+      }
+      banner.textContent = message;
+    };
+
+    nameInput.addEventListener("input", () => {
+      if (nameInput.getAttribute("aria-invalid") === "true" && nameInput.value.trim() !== "") {
+        setFieldError(nameInput, nameError, "");
+      }
+      clearStorageError();
+    });
+
+    activitySelect.addEventListener("change", () => {
+      if (
+        activitySelect.getAttribute("aria-invalid") === "true" &&
+        VALID_JOIN_ACTIVITIES.has(activitySelect.value)
+      ) {
+        setFieldError(activitySelect, activityError, "");
+      }
+      clearStorageError();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearStorageError();
+
+      const trimmedName = nameInput.value.trim();
+      const selectedActivity = activitySelect.value;
+
+      const nameMessage = trimmedName === "" ? "Enter your name." : "";
+      const activityMessage = VALID_JOIN_ACTIVITIES.has(selectedActivity)
+        ? ""
+        : "Choose one activity.";
+
+      setFieldError(nameInput, nameError, nameMessage);
+      setFieldError(activitySelect, activityError, activityMessage);
+
+      if (nameMessage || activityMessage) {
+        const firstInvalidField = nameMessage ? nameInput : activitySelect;
+        firstInvalidField.focus();
+        return;
+      }
+
+      try {
+        const joinRequest = {
+          name: trimmedName,
+          activity: selectedActivity,
+          society: "Computing Society"
+        };
+        window.localStorage.setItem(JOIN_STORAGE_KEY, JSON.stringify(joinRequest));
+      } catch (_error) {
+        showStorageError("Could not save your join request because browser storage is unavailable. Please try again.");
+        return;
+      }
+
+      const { panel, heading } = buildConfirmationPanel(selectedActivity);
+      const currentPanel = form.closest(".panel");
+      if (currentPanel) {
+        currentPanel.replaceWith(panel);
+      } else {
+        form.replaceWith(panel);
+      }
+      heading.focus();
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     initMobileNav();
     initMeetingDisclosure();
     initEventCards();
     initSectionTabsKeyboard();
+    initJoinForm();
   });
 })();

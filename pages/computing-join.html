@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computing Society — Join | UniSync</title>
+  <meta name="description" content="Join Computing Society on UniSync: Tell us what you would like to try.">
+  <link rel="stylesheet" href="../css/style_26I3110.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../index.html">UniSync</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#societies">Societies</a></li>
+          <li><a class="nav-link" href="login.html">Login</a></li>
+          <li><a class="nav-link nav-link--register" href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="title-band" aria-labelledby="society-title">
+      <div class="container">
+        <a class="back-link" href="../index.html#societies">← Back to societies</a>
+        <h1 id="society-title" class="society-title">Join Computing Society</h1>
+        <p class="society-description">Tell us what you would like to try.</p>
+
+        <nav class="section-tabs" aria-label="Computing Society sections">
+          <ul class="tabs-list">
+            <li>
+              <a class="tab-link" href="computing-about.html">About</a>
+            </li>
+            <li>
+              <a class="tab-link" href="computing-events.html">Events</a>
+            </li>
+            <li>
+              <a class="tab-link tab-link--active" href="computing-join.html" aria-current="page">Join</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container page-content">
+      <section class="panel" aria-labelledby="join-form-heading">
+        <div class="panel-header">
+          <h2 id="join-form-heading" class="panel-title">Join request</h2>
+        </div>
+
+        <div class="panel-body">
+          <form id="computing-join-form" class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="join-name">Name</label>
+              <input
+                id="join-name"
+                name="name"
+                type="text"
+                class="form-control"
+                autocomplete="name"
+                maxlength="100"
+                required
+                aria-describedby="join-name-error"
+              >
+              <p id="join-name-error" class="form-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="join-interest">I’d like to</label>
+              <select
+                id="join-interest"
+                name="interest"
+                class="form-control"
+                required
+                aria-describedby="join-interest-error"
+              >
+                <option value="">Choose one</option>
+                <option value="Learn to code">Learn to code</option>
+                <option value="Try a small project">Try a small project</option>
+              </select>
+              <p id="join-interest-error" class="form-error" aria-live="polite"></p>
+            </div>
+
+            <div class="panel-actions">
+              <button type="submit" class="btn btn-primary">Save join request</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="../index.html">UniSync</a>
+        <p class="footer-tagline">Find a student society.</p>
+      </div>
+
+      <div class="footer-group">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#societies">Societies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-group">
+        <h2 class="footer-heading">Account</h2>
+        <ul class="footer-links">
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script_26I3110.js"></script>
+</body>
+</html>
