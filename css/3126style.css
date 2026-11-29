@@ -221,12 +221,6 @@ input:focus-visible {
   min-height: 1.2em;
 }
 
-.demo-note {
-  font-size: 0.9rem;
-  color: #40536A;
-  margin-bottom: 16px;
-}
-
 /* Success message shown after valid submission */
 .success-message {
   background-color: #FFFFFF;

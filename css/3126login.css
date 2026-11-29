@@ -34,19 +34,6 @@
   border-bottom: 1px solid #00665C;
 }
 
-/* Hide empty error space so the demo hint sits cleanly under the input */
-.login-form .error-message:empty {
-  min-height: 0;
-  margin-top: 0;
-}
-
-/* Small hint text under the Demo Code input */
-.demo-hint {
-  font-size: 0.88rem;
-  color: #40536A;
-  margin-top: 6px;
-}
-
 /* Already logged in message box */
 .logged-in-box {
   background-color: #FFFFFF;
