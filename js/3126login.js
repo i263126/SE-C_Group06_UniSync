@@ -3,7 +3,7 @@
    Handles:
    1. Mobile hamburger menu toggle
    2. Checking if user is already logged in (and Logout)
-   3. Form validation for University Email and Demo Code
+   3. Form validation for University Email and Password
    4. Clearing error messages as soon as a field is fixed
    5. Saving login state in localStorage and redirecting
    ===================================================== */
@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Key names used in localStorage
   var USERS_STORAGE_KEY = "unisync_users";
   var CURRENT_USER_KEY = "unisync_current_user";
-  var VALID_DEMO_CODE = "2026";
 
   // Header menu elements
   var menuToggle = document.getElementById("menu-toggle");
@@ -29,9 +28,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // Form, input, and message elements
   var loginForm = document.getElementById("login-form");
   var emailInput = document.getElementById("login-email");
-  var demoCodeInput = document.getElementById("demo-code");
+  var passwordInput = document.getElementById("login-password");
   var emailError = document.getElementById("email-error");
-  var demoCodeError = document.getElementById("demo-code-error");
+  var passwordError = document.getElementById("password-error");
   var successBox = document.getElementById("login-success");
   var loginBtn = document.getElementById("login-btn");
 
@@ -64,19 +63,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Find a registered user's name by matching their university email
-  function findUserNameByEmail(email) {
+  // Find a registered user object by matching their university email
+  function findUserByEmail(email) {
     var users = getSavedUsers();
     for (var i = 0; i < users.length; i++) {
       if (
         users[i].email &&
-        users[i].email.toLowerCase() === email.toLowerCase() &&
-        users[i].name
+        users[i].email.toLowerCase() === email.toLowerCase()
       ) {
-        return users[i].name.trim();
+        return users[i];
       }
     }
-    return "";
+    return null;
   }
 
   // Read the currently logged-in user safely from localStorage
@@ -131,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     loginForm.reset();
     clearError(emailInput, emailError);
-    clearError(demoCodeInput, demoCodeError);
+    clearError(passwordInput, passwordError);
     successBox.hidden = true;
     successBox.textContent = "";
     loginBtn.disabled = false;
@@ -175,21 +173,16 @@ document.addEventListener("DOMContentLoaded", function () {
     return true;
   }
 
-  // Check Demo Code: cannot be empty and must equal 2026
-  function validateDemoCode() {
-    var value = demoCodeInput.value.trim();
+  // Check Password: cannot be empty
+  function validatePassword() {
+    var value = passwordInput.value;
 
     if (value === "") {
-      showError(demoCodeInput, demoCodeError, "Please enter the demo code.");
+      showError(passwordInput, passwordError, "Please enter your password.");
       return false;
     }
 
-    if (value !== VALID_DEMO_CODE) {
-      showError(demoCodeInput, demoCodeError, "Wrong demo code. Please use 2026.");
-      return false;
-    }
-
-    clearError(demoCodeInput, demoCodeError);
+    clearError(passwordInput, passwordError);
     return true;
   }
 
@@ -202,9 +195,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  demoCodeInput.addEventListener("input", function () {
-    if (demoCodeError.textContent !== "") {
-      validateDemoCode();
+  passwordInput.addEventListener("input", function () {
+    if (passwordError.textContent !== "") {
+      validatePassword();
     }
   });
 
@@ -221,15 +214,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Validate both inputs
     var isEmailValid = validateEmail();
-    var isCodeValid = validateDemoCode();
+    var isPasswordValid = validatePassword();
 
-    if (!isEmailValid || !isCodeValid) {
+    if (!isEmailValid || !isPasswordValid) {
       return;
     }
 
-    // Read clean email and look up saved name from registration
+    // Look up registered user by email in localStorage
     var cleanEmail = emailInput.value.trim().toLowerCase();
-    var savedName = findUserNameByEmail(cleanEmail);
+    var matchedUser = findUserByEmail(cleanEmail);
+
+    if (!matchedUser) {
+      showError(
+        emailInput,
+        emailError,
+        "No account found with this email. Please register first."
+      );
+      return;
+    }
+
+    // Verify entered password against stored password
+    if (passwordInput.value !== matchedUser.password) {
+      showError(passwordInput, passwordError, "Incorrect Password");
+      return;
+    }
+
+    var savedName = matchedUser.name ? matchedUser.name.trim() : "";
 
     // Save logged-in user in localStorage
     var loggedInUser = {

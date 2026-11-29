@@ -212,8 +212,33 @@
             <p id="email-error" class="error-message" role="alert"></p>
           </div>
 
-          <!-- Small helper note -->
-          <p class="demo-note">The demo login code is 2026.</p>
+          <!-- Field 4: CREATE A NEW PASSWORD -->
+          <div class="form-group">
+            <label for="new-password" class="form-label">CREATE A NEW PASSWORD</label>
+            <input
+              type="password"
+              id="new-password"
+              name="newPassword"
+              class="form-input"
+              placeholder="Enter a new password"
+              autocomplete="new-password"
+              aria-describedby="new-password-error">
+            <p id="new-password-error" class="error-message" role="alert"></p>
+          </div>
+
+          <!-- Field 5: CONFIRM NEW PASSWORD -->
+          <div class="form-group">
+            <label for="confirm-password" class="form-label">CONFIRM NEW PASSWORD</label>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirmPassword"
+              class="form-input"
+              placeholder="Confirm your new password"
+              autocomplete="new-password"
+              aria-describedby="confirm-password-error">
+            <p id="confirm-password-error" class="error-message" role="alert"></p>
+          </div>
 
           <!-- Success message box (hidden until account is created) -->
           <div id="form-success" class="success-message" role="status" aria-live="polite" hidden></div>

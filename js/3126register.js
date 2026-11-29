@@ -2,9 +2,9 @@
    UniSync Registration Page Script
    Handles:
    1. Mobile hamburger menu toggle
-   2. Form validation for Name, Student ID, and Email
+   2. Form validation for Name, Student ID, Email, and Password
    3. Clearing error messages as soon as a field is fixed
-   4. Saving new users to localStorage and redirecting
+   4. Saving new users (with password) to localStorage and redirecting
    ===================================================== */
 
 // Wait until the HTML page is fully loaded
@@ -21,6 +21,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var nameInput = document.getElementById("full-name");
   var studentIdInput = document.getElementById("student-id");
   var emailInput = document.getElementById("university-email");
+  var newPasswordInput = document.getElementById("new-password");
+  var confirmPasswordInput = document.getElementById("confirm-password");
   var submitBtn = document.getElementById("submit-btn");
   var successBox = document.getElementById("form-success");
 
@@ -28,6 +30,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var nameError = document.getElementById("name-error");
   var studentIdError = document.getElementById("student-id-error");
   var emailError = document.getElementById("email-error");
+  var newPasswordError = document.getElementById("new-password-error");
+  var confirmPasswordError = document.getElementById("confirm-password-error");
 
   // -----------------------------------------------------
   // 1. Mobile Hamburger Menu Toggle
@@ -128,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return true;
   }
 
-  // Check University Email: valid format and ends with @isb.nu.edu.pk
+  // Check University Email: valid format, ends with @isb.nu.edu.pk, and not already registered
   function validateEmail() {
     var value = emailInput.value.trim().toLowerCase();
     var emailPattern = /^[a-z0-9._%+-]+@isb\.nu\.edu\.pk$/;
@@ -142,7 +146,51 @@ document.addEventListener("DOMContentLoaded", function () {
       return false;
     }
 
+    // Check if this University Email is already in localStorage
+    var users = getSavedUsers();
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].email && users[i].email.toLowerCase() === value) {
+        showError(
+          emailInput,
+          emailError,
+          "This University Email is already registered."
+        );
+        return false;
+      }
+    }
+
     clearError(emailInput, emailError);
+    return true;
+  }
+
+  // Check Create a New Password: cannot be empty
+  function validateNewPassword() {
+    var value = newPasswordInput.value;
+
+    if (value === "") {
+      showError(newPasswordInput, newPasswordError, "Please enter a new password.");
+      return false;
+    }
+
+    clearError(newPasswordInput, newPasswordError);
+    return true;
+  }
+
+  // Check Confirm New Password: cannot be empty and must match new password
+  function validateConfirmPassword() {
+    var value = confirmPasswordInput.value;
+
+    if (value === "") {
+      showError(confirmPasswordInput, confirmPasswordError, "Please confirm your new password.");
+      return false;
+    }
+
+    if (value !== newPasswordInput.value) {
+      showError(confirmPasswordInput, confirmPasswordError, "Passwords do not match");
+      return false;
+    }
+
+    clearError(confirmPasswordInput, confirmPasswordError);
     return true;
   }
 
@@ -167,6 +215,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  newPasswordInput.addEventListener("input", function () {
+    if (newPasswordError.textContent !== "") {
+      validateNewPassword();
+    }
+    if (confirmPasswordInput.value !== "" || confirmPasswordError.textContent !== "") {
+      validateConfirmPassword();
+    }
+  });
+
+  confirmPasswordInput.addEventListener("input", function () {
+    if (confirmPasswordError.textContent !== "" || confirmPasswordInput.value !== "") {
+      validateConfirmPassword();
+    }
+  });
+
   // -----------------------------------------------------
   // 5. Handle Form Submission
   // -----------------------------------------------------
@@ -178,13 +241,21 @@ document.addEventListener("DOMContentLoaded", function () {
     successBox.hidden = true;
     successBox.textContent = "";
 
-    // Run all three checks
+    // Run all five checks
     var isNameValid = validateName();
     var isIdValid = validateStudentId();
     var isEmailValid = validateEmail();
+    var isNewPasswordValid = validateNewPassword();
+    var isConfirmPasswordValid = validateConfirmPassword();
 
     // Stop if any field is invalid
-    if (!isNameValid || !isIdValid || !isEmailValid) {
+    if (
+      !isNameValid ||
+      !isIdValid ||
+      !isEmailValid ||
+      !isNewPasswordValid ||
+      !isConfirmPasswordValid
+    ) {
       return;
     }
 
@@ -193,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
       name: nameInput.value.trim(),
       studentId: studentIdInput.value.trim().toLowerCase(),
       email: emailInput.value.trim().toLowerCase(),
-      demoCode: "2026"
+      password: newPasswordInput.value
     };
 
     // Save the new user into localStorage
@@ -202,7 +273,7 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
 
     // Show green success message and disable button during redirect wait
-    successBox.textContent = "Account created! Your demo login code is 2026.";
+    successBox.textContent = "Account created successfully! Redirecting to login...";
     successBox.hidden = false;
     submitBtn.disabled = true;
 

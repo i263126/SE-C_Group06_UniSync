@@ -151,19 +151,18 @@
               <p id="email-error" class="error-message" role="alert"></p>
             </div>
 
-            <!-- Field 2: DEMO CODE -->
+            <!-- Field 2: PASSWORD -->
             <div class="form-group">
-              <label for="demo-code" class="form-label">DEMO CODE</label>
+              <label for="login-password" class="form-label">PASSWORD</label>
               <input
-                type="text"
-                id="demo-code"
-                name="demoCode"
+                type="password"
+                id="login-password"
+                name="password"
                 class="form-input"
-                placeholder="e.g. 2026"
-                inputmode="numeric"
-                aria-describedby="demo-code-error demo-code-hint">
-              <p id="demo-code-error" class="error-message" role="alert"></p>
-              <p id="demo-code-hint" class="demo-hint">Use 2026.</p>
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                aria-describedby="password-error">
+              <p id="password-error" class="error-message" role="alert"></p>
             </div>
 
             <!-- Success message box (hidden until login succeeds) -->
