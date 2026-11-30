@@ -1,0 +1,65 @@
+State 1 (start): {"h1": "Join", "subtitle": "Photography Society", "activeTab": "Join", "formHidden": false, "savedHidden": true, "nameVal": "", "options": [{"value": "", "text": "Choose one"}, {"value": "Join photo walks", "text": "Join photo walks"}, {"value": "Learn camera basics", "text": "Learn camera basics"}], "overflow": false}
+State 3a (both invalid): {'nameErr': 'Enter your name.', 'nameErrHidden': False, 'nameInvalid': 'true', 'actErr': 'Choose one activity.', 'actErrHidden': False, 'actInvalid': 'true', 'activeId': 'join-name'}
+After fixing name: {'nameErrHidden': True, 'nameInvalid': 'false', 'actErrHidden': False}
+State 3b (activity invalid): {'nameVal': 'Ayla', 'actErr': 'Choose one activity.', 'activeId': 'join-activity'}
+Short name check: {'hidden': False, 'invalid': 'true', 'actHidden': True}
+State 4 (saved): {"formHidden": true, "savedHidden": false, "heading": "Join request saved", "summary": "Photography Society \u00b7 Join photo walks", "backHref": "photography-about.html", "backText": "Back to society", "activeId": "join-saved-heading", "stored": {"name": "Ayla Malik", "activity": "Join photo walks", "savedAt": "2026-11-28T06:53:02.208Z"}}
+Reload saved state: {'formHidden': True, 'savedHidden': False, 'summary': 'Photography Society · Join photo walks'}
+About page note: Join request saved · Join photo walks
+Events page btn: View your join request
+Corrupt storage fallback: {'formHidden': False, 'savedHidden': True}
+Storage save failure: {'formHidden': False, 'savedHidden': True, 'errHidden': False, 'errText': 'Could not save your join request because browser storage is unavailable.'}
+Mobile 360px: {'overflow': False, 'open': True}
+ALL JOIN PAGE CHECKS PASSED
+Events desktop: {"h1": "Events", "subtitle": "Photography Society", "activeTab": "Events", "title": "Campus Photo Walk", "timeText": "Thu, 3 Dec · 4:00–5:30 pm", "timeAttr": "2026-12-03T16:00", "venue": "Main Courtyard", "duration": "90 minutes", "durationWeight": "700", "note": "Bring a phone or camera.", "btnText": "Join this society", "btnHref": "photography-join.html", "btnInsideCard": false, "joinNoteHidden": true, "hasUndefined": false, "hasNaN": false, "overflow": false}
+Join saved: {'btnText': 'View your join request', 'btnHref': 'photography-join.html', 'noteHidden': False, 'noteText': 'You have already requested to join'}
+Join corrupt: {'btnText': 'Join this society', 'noteHidden': True}
+Mobile 360px: {'overflow': False, 'open': True}
+Empty EVENTS: {'text': 'No events planned yet.', 'count': 1}
+Sorted + filtered: {'titles': ['Campus Photo Walk', 'Later Walk'], 'durations': ['90 minutes', '75 minutes'], 'hasUndefined': False, 'hasNaN': False}
+Blocked localStorage: {'btn': 'Join this society', 'noteHidden': True, 'title': 'Campus Photo Walk'}
+ALL EVENTS PAGE CHECKS PASSED
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52383)
+Traceback (most recent call last):
+  File "C:\Python313\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\home\.gemini\antigravity-cli\brain\7ceb1c5e-d979-447b-a8ca-fd36769d06c8\scratch\verify_page.py", line 22, in __init__
+    super().__init__(*args, directory=str(ROOT), **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\http\server.py", line 672, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python313\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python313\Lib\socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+Desktop initial: {"title": "Photography Society", "tagline": "Take photos together and learn simple photography tips.", "activeTab": "About", "meetingTitle": "Campus Photo Walk", "meetingLine": "Thu, 3 Dec · 4:00–5:30 pm · Main Courtyard", "countdown": "Starts in 5 days 4 hours", "meetingNote": "Bring a phone or camera.", "expanded": "true", "marker": "−", "panelHidden": false, "joinNoteHidden": true, "navToggleDisplay": "none", "overflow": false, "scrollW": 1265, "clientW": 1265}
+After click: {'exp': 'false', 'marker': '+', 'hidden': True, 'stored': 'false'}
+After reload: {'exp': 'false', 'marker': '+', 'hidden': True}
+After Enter: {'exp': 'true', 'marker': '−', 'hidden': False}
+After Space: {'exp': 'false', 'marker': '+', 'hidden': True}
+Join request valid: {'hidden': False, 'text': 'Join request saved · Campus Photo Walks'}
+Mobile 360px: {"beforeOpen": {"btnDisplay": "flex", "navDisplay": "none", "exp": "false", "overflow": false}, "afterOpen": {"navDisplay": "block", "exp": "true", "isOpen": true}}
+Mobile Escape: {'exp': 'false', 'focusedId': 'nav-toggle'}
+Blocked localStorage: {'init': 'true', 'after': 'false', 'line': 'Thu, 3 Dec · 4:00–5:30 pm · Main Courtyard'}
+Countdown during meeting: This meeting is happening now
+Countdown after meeting: This meeting has finished
+ALL BROWSER CHECKS PASSED
